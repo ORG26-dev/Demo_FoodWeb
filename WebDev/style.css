@@ -1,0 +1,427 @@
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+/* Colours live in one place, so you can change the whole theme here */
+:root {
+    --mint: #B4E4D6;
+    --red: #DE7272;
+    --orange: #FFCA88;
+    --cream: #FFF6A9;
+    --ink: #4a2626;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--mint);
+    color: var(--ink);
+    font-family: "Jost", sans-serif;
+}
+
+/* Sticky header: stays on top while scrolling */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--red);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    color: var(--cream);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+nav {
+    display: flex;
+    gap: 16px;
+}
+
+nav a {
+    background-color: var(--orange);
+    color: var(--ink);
+    padding: 5px 12px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: transform .2s;
+}
+
+nav a:hover {
+    transform: translateY(-2px);
+}
+
+/* Every section: centred, with a max width (replaces left: 7vw and width: 80%) */
+main section {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
+    scroll-margin-top: 90px; /* so the sticky header doesn't cover the section on jump */
+}
+
+main section > h2 {
+    text-align: center;
+    font-size: 32px;
+    margin: 0 0 24px;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+    background-color: var(--orange);
+    border-radius: 24px;
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.hero_text {
+    flex: 1;
+    animation: fadeUp .8s ease both; /* plays once when the page loads */
+}
+
+.hero_text h2 {
+    margin: 0 0 12px;
+    font-size: 44px;
+    line-height: 1.1;
+}
+
+.hero_text p {
+    margin: 0 0 24px;
+    font-size: 20px;
+    max-width: 480px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--red);
+    color: white;
+    padding: 12px 28px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(222, 114, 114, .45);
+}
+
+.hero img {
+    max-width: 420px;
+    width: 100%;
+    height: auto;
+    border-radius: 40px;
+    border: 4px solid var(--red);
+    animation: float 4s ease-in-out infinite;
+}
+
+/* ---------- CATEGORIES ---------- */
+.cat-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+.cat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 100px;
+    padding: 14px 20px;
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    font: 600 16px "Jost", sans-serif;
+    color: var(--ink);
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.cat span {
+    font-size: 32px;
+}
+
+.cat:hover {
+    transform: translateY(-4px);
+}
+
+.cat.active {
+    background: var(--red);
+    color: white;
+}
+
+/* ---------- MENU ---------- */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(74, 38, 38, .12);
+    transition: transform .3s, box-shadow .3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 24px rgba(74, 38, 38, .2);
+}
+
+.card.pop {
+    animation: pop .45s ease backwards;
+    animation-delay: var(--d, 0ms);
+}
+
+.card-img {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 78px;
+    background: var(--orange);
+}
+
+.card-img span {
+    display: inline-block;
+    transition: transform .3s;
+}
+
+.card:hover .card-img span {
+    transform: scale(1.2) rotate(-8deg);
+}
+
+/* If you swap the emoji for a real photo: <div class="card-img"><img src="images/burger.jpg" alt="..."></div> */
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Each category gets its own background colour */
+.card[data-category="Cburger"] 
+.card-img  { 
+    background-image: url(Cr_burger.jpeg); 
+    background-size: cover;
+    background-position: right;
+}
+.card[data-category="burger"] 
+.card-img  { 
+    background-image: url(burger.jpg); 
+    background-size: cover;
+    background-position: right;
+}
+.card[data-category="pizza"] 
+.card-img   { 
+    background-image: url(p_pizza.jpg);
+    background-size: cover;
+}
+.card[data-category="Mpizza"] 
+.card-img   { 
+    background-image: url(m_pizza.jpg);
+    background-size: cover;
+}
+.card[data-category="Cbiryani"] 
+.card-img { 
+    background-image: url(C_biryani.jpg);
+    background-size: cover;
+}
+.card[data-category="biryani"] 
+.card-img { 
+    background-image: url(briyani.jpg);
+    background-size: cover;
+}
+.card[data-category="cake"] 
+.card-img {
+    background-image: url(lava.jpg);
+    background-size: cover;
+}
+.card[data-category="dessert"] 
+.card-img {
+    background-image: url(ice.jpg);
+    background-size: cover;
+}
+.card[data-category="Mdrinks"] 
+.card-img  { 
+    background-image: url(mango.jpg);
+    background-size: cover;
+}
+.card[data-category="drinks"] 
+.card-img  { 
+    background-image: url(coffe.jpg);
+    background-size: cover;
+}
+.card[data-category="healthy"] 
+.card-img { 
+    background-image: url(salad.jpg); 
+    background-size: cover;
+}
+.card[data-category="Fhealthy"] 
+.card-img { 
+    background-image: url(Fruit.jpg); 
+    background-size: cover;
+}
+
+.card-body {
+    padding: 18px;
+}
+
+.card-body h3 {
+    margin: 0 0 6px;
+    font-size: 20px;
+}
+
+.card-body p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    opacity: .8;
+}
+
+.card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.add {
+    background: var(--red);
+    color: white;
+    border: 0;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font: 600 15px "Jost", sans-serif;
+    cursor: pointer;
+    transition: transform .15s;
+}
+
+.add:hover {
+    transform: scale(1.08);
+}
+
+.add:active {
+    transform: scale(.95);
+}
+
+/* ---------- HOW IT WORKS ---------- */
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.steps article {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.steps span {
+    font-size: 48px;
+}
+
+.steps h3 {
+    margin: 10px 0 6px;
+}
+
+.steps p {
+    margin: 0;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background: var(--red);
+    color: var(--cream);
+    text-align: center;
+    padding: 24px;
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+@keyframes pop {
+    from { opacity: 0; transform: scale(.9) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes bump {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.25); }
+}
+
+.cart.bump {
+    animation: bump .35s ease;
+}
+
+/* Respect people who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 20px;
+    }
+
+    .hero_text h2 {
+        font-size: 32px;
+    }
+
+    .hero_text p {
+        margin-inline: auto;
+    }
+}

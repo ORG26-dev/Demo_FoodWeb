@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>QuickBite | Food delivery</title>
+</head>
+
+<body>
+    <header>
+        <h1>QuickBite</h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#categories">Categories</a>
+            <a href="#menu">Menu</a>
+            <a href="#menu" class="cart">Cart (<span id="cart-count">0</span>)</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero_text">
+                <h2>Hungry? We’ve got you.</h2>
+                <p>
+                    Fresh food delivered in 30 minutes.
+                    Order from restaurants near you, with offers and no delivery charges.
+                </p>
+                <a href="#menu" class="btn">Order Now</a>
+            </div>
+            <img src="images.jpg" alt="Food">
+        </section>
+
+        <!-- CATEGORIES: each button filters the menu below -->
+        <section id="categories">
+            <h2>What are you craving?</h2>
+            <div class="cat-list">
+                <button class="cat active" data-filter="all"><span>🍽️</span>All</button>
+                <button class="cat" data-filter="burger"><span>🍔</span>Burgers</button>
+                <button class="cat" data-filter="pizza"><span>🍕</span>Pizza</button>
+                <button class="cat" data-filter="biryani"><span>🍛</span>Biryani</button>
+                <button class="cat" data-filter="dessert"><span>🍰</span>Desserts</button>
+                <button class="cat" data-filter="drinks"><span>🥭</span>Drinks</button>
+                <button class="cat" data-filter="healthy"><span>🥗</span>Healthy</button>
+            </div>
+        </section>
+
+        <!-- MENU: every food item is an article -->
+        <section id="menu">
+            <h2>Menu</h2>
+            <div class="menu-grid">
+
+                <article class="card" data-category="burger">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Classic Cheeseburger</h3>
+                        <p>Juicy patty, melted cheese, fresh veggies.</p>
+                        <div class="card-foot"><span class="price">₹149</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="Cburger">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Crispy Chicken Burger</h3>
+                        <p>Crunchy fried chicken with spicy mayo.</p>
+                        <div class="card-foot"><span class="price">₹179</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="Mpizza">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Margherita Pizza</h3>
+                        <p>Thin crust, tomato sauce, mozzarella.</p>
+                        <div class="card-foot"><span class="price">₹249</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="pizza">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Paneer Tikka Pizza</h3>
+                        <p>Smoky paneer, onions and capsicum.</p>
+                        <div class="card-foot"><span class="price">₹299</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="Cbiryani">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Chicken Biryani</h3>
+                        <p>Slow-cooked basmati rice with tender chicken.</p>
+                        <div class="card-foot"><span class="price">₹229</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="biryani">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Veg Dum Biryani</h3>
+                        <p>Fragrant rice with vegetables and raita.</p>
+                        <div class="card-foot"><span class="price">₹189</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="cake">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Chocolate Lava Cake</h3>
+                        <p>Warm cake with a gooey chocolate centre.</p>
+                        <div class="card-foot"><span class="price">₹129</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="dessert">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Ice Cream Sundae</h3>
+                        <p>Vanilla scoops, chocolate sauce, nuts.</p>
+                        <div class="card-foot"><span class="price">₹119</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="Mdrinks">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Mango Lassi</h3>
+                        <p>Thick, chilled and made with real mango.</p>
+                        <div class="card-foot"><span class="price">₹89</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="drinks">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Cold Coffee</h3>
+                        <p>Strong coffee blended with ice cream.</p>
+                        <div class="card-foot"><span class="price">₹109</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="healthy">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Greek Salad Bowl</h3>
+                        <p>Cucumber, olives, feta and olive oil.</p>
+                        <div class="card-foot"><span class="price">₹169</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+                <article class="card" data-category="Fhealthy">
+                    <div class="card-img"><span></span></div>
+                    <div class="card-body">
+                        <h3>Fresh Fruit Bowl</h3>
+                        <p>Seasonal fruit with a squeeze of lime.</p>
+                        <div class="card-foot"><span class="price">₹139</span><button class="add">Add +</button></div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ABOUT / HOW IT WORKS -->
+        <section id="about">
+            <h2>How QuickBite works</h2>
+            <div class="steps">
+                <article>
+                    <span>📱</span>
+                    <h3>Pick your food</h3>
+                    <p>Browse categories and add what you like.</p>
+                </article>
+                <article>
+                    <span>👨‍🍳</span>
+                    <h3>We cook it fresh</h3>
+                    <p>Your order goes straight to the kitchen.</p>
+                </article>
+                <article>
+                    <span>🛵</span>
+                    <h3>Delivered in 30 minutes</h3>
+                    <p>Hot at your door, with no delivery charge.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 QuickBite. A demo project.</p>
+    </footer>
+
+    <script>
+        // 1. Category buttons filter the menu
+        const cats = document.querySelectorAll('.cat');
+        const cards = document.querySelectorAll('.card');
+
+        cats.forEach(cat => {
+            cat.addEventListener('click', () => {
+                cats.forEach(c => c.classList.remove('active'));
+                cat.classList.add('active');
+
+                let i = 0;
+                cards.forEach(card => {
+                    const show = cat.dataset.filter === 'all' || card.dataset.category === cat.dataset.filter;
+                    card.hidden = !show;
+                    if (show) {
+                        card.style.setProperty('--d', i++ * 70 + 'ms'); // stagger the pop-in
+                        card.classList.remove('pop');
+                        void card.offsetWidth;                          // restart the animation
+                        card.classList.add('pop');
+                    }
+                });
+                document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // 2. Add to cart: update the count and bump the cart link
+        const countEl = document.getElementById('cart-count');
+        const cartLink = document.querySelector('.cart');
+        let count = 0;
+
+        document.querySelectorAll('.add').forEach(btn => {
+            btn.addEventListener('click', () => {
+                count++;
+                countEl.textContent = count;
+                cartLink.classList.remove('bump');
+                void cartLink.offsetWidth;
+                cartLink.classList.add('bump');
+
+                btn.textContent = 'Added ✓';
+                setTimeout(() => (btn.textContent = 'Add +'), 900);
+            });
+        });
+    </script>
+</body>
+
+</html>
